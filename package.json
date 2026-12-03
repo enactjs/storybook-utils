@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@daltontan/postcss-import-json": "^1.1.1",
-    "@enact/dev-utils": "github:enactjs/dev-utils#test/NXT-599",
+    "@enact/dev-utils": "7.1.0",
     "babel-preset-enact": "github:enactjs/babel-preset-enact#feature/NXT-599",
     "css-loader": "^7.1.5",
     "less": "^4.9.1",
@@ -47,11 +47,7 @@
   "overrides": {
     "fast-uri": "^3.1.8",
     "glob": "^14.0.2",
-    "minimatch": "^11.0.1",
-    "webpack": "5.101.0",
-    "@enact/dev-utils": {
-      "webpack": "5.101.0"
-    }
+    "minimatch": "^11.0.1"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
