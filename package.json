@@ -48,7 +48,10 @@
     "fast-uri": "^3.1.8",
     "glob": "^14.0.2",
     "minimatch": "^11.0.1",
-    "webpack": "5.101.0"
+    "webpack": "5.101.0",
+    "@enact/dev-utils": {
+      "webpack": "5.101.0"
+    }
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
