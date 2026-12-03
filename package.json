@@ -41,20 +41,14 @@
     "eslint": "^10.16.0",
     "eslint-config-enact": "github:enactjs/eslint-config-enact#test/NXT-599",
     "eslint-plugin-import-x": "^4.18.1",
-    "globals": "^17.15.0"
-  },
-  "peerDependencies": {
-    "webpack": ">=5.0.0"
-  },
-  "peerDependenciesMeta": {
-    "webpack": {
-      "optional": true
-    }
+    "globals": "^17.15.0",
+    "webpack": "5.101.0"
   },
   "overrides": {
     "fast-uri": "^3.1.8",
     "glob": "^14.0.2",
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.1",
+    "webpack": "5.101.0"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true,
