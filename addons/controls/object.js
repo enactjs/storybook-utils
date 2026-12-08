@@ -1,4 +1,5 @@
 import nullify from '../../nullify';
+import {getDefaultProps} from '../../propTables';
 
 /*
  * `object` is used for `object` type control, but instead a `config` object is passed in to
@@ -37,11 +38,8 @@ const object = (name, storyObj, config, preferredObject) => {
 		config.groupId = config.displayName;
 	}
 
-	// If there is no `defaultProps` object on the config object
-	let defaultProps = config.defaultProps;
-	if (!defaultProps) {
-		defaultProps = {};
-	}
+	// Defaults come from `defaultProps` or `defaultPropValues`, looking through memo()/forwardRef()
+	const defaultProps = getDefaultProps(config);
 
 	storyObj.args[name] = nullify(preferredObject || defaultProps[name]);
 	storyObj.argTypes[name] = {
