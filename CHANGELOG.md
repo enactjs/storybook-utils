@@ -1,3 +1,8 @@
+## unreleased
+
+* Added `getDefaultProps` and `getPropTypes` to read component metadata through `memo` and `forwardRef` wrappers.
+* Fixed `mergeComponentMetadata` and the controls addons to read default values of function components from `defaultPropValues`, since React 19 dropped `defaultProps` for function components.
+
 ## 8.1.0 (November 9, 2026)
 
 * Updated `eslint` to version 10 and replaced `eslint-plugin-import` with `eslint-plugin-import-x`.
