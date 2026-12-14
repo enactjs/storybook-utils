@@ -1,3 +1,5 @@
+import {getDefaultProps} from '../../propTables';
+
 /*
  * `range` is used for `range` type control, but instead a `config` object is passed in to
  * determine the default value and possibly other future things!
@@ -40,11 +42,8 @@ const range = (name, storyObj, config, opts, preferredValue, otherOpts) => {
 		config.groupId = config.displayName;
 	}
 
-	// If there is no `defaultProps` object on the config object
-	let defaultProps = config.defaultProps;
-	if (!defaultProps) {
-		defaultProps = {};
-	}
+	// Defaults come from `defaultProps` or `defaultPropValues`, looking through memo()/forwardRef()
+	const defaultProps = getDefaultProps(config);
 
 	// If there is no `otherOpts` object
 	if (!otherOpts) {
