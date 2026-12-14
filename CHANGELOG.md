@@ -1,3 +1,9 @@
+## unreleased
+
+* Added `getGlobals` to `addons/controls` to build `globalTypes` and `initialGlobals` from `getBooleanType` and `getObjectType`, because Storybook 11 ignores `globalTypes[].defaultValue`.
+* Updated `storybook` version to `^11.0.5`.
+* Updated `@storybook/react-webpack5` version to `^11.0.5`.
+
 ## 8.1.0 (November 9, 2026)
 
 * Updated `eslint` to version 10 and replaced `eslint-plugin-import` with `eslint-plugin-import-x`.

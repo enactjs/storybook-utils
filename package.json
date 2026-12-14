@@ -33,10 +33,10 @@
     "postcss-resolution-independence": "^1.1.12",
     "sass": "^1.108.1",
     "sass-loader": "^17.1.0",
-    "storybook": "^10.6.6"
+    "storybook": "^11.0.5"
   },
   "devDependencies": {
-    "@storybook/react-webpack5": "^10.6.6",
+    "@storybook/react-webpack5": "^11.0.5",
     "babel-loader": "^10.1.1",
     "eslint": "^10.14.0",
     "eslint-config-enact": "^6.0.0",
