@@ -22,32 +22,26 @@
     "babel-preset-enact": "^1.0.1",
     "css-loader": "^7.1.5",
     "less": "^4.9.1",
-    "less-loader": "^13.1.0",
+    "less-loader": "^13.1.2",
     "mini-css-extract-plugin": "^2.10.2",
-    "node-polyfill-webpack-plugin": "4.0.0",
-    "postcss": "^8.5.32",
+    "node-polyfill-webpack-plugin": "4.1.0",
+    "postcss": "^8.5.35",
     "postcss-flexbugs-fixes": "^5.0.2",
-    "postcss-loader": "^8.2.1",
+    "postcss-loader": "^8.2.2",
     "postcss-normalize": "^13.0.1",
-    "postcss-preset-env": "^11.6.2",
+    "postcss-preset-env": "^11.6.3",
     "postcss-resolution-independence": "^1.1.12",
-    "sass": "^1.108.1",
-    "sass-loader": "^17.1.0",
-    "storybook": "^11.0.5"
+    "sass": "^1.109.0",
+    "sass-loader": "^17.1.1",
+    "storybook": "^11.0.6"
   },
   "devDependencies": {
-    "@storybook/react-webpack5": "^11.0.5",
+    "@storybook/react-webpack5": "^11.0.6",
     "babel-loader": "^10.1.1",
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "eslint-config-enact": "^6.0.0",
-    "eslint-plugin-import-x": "^4.18.1",
-    "globals": "^17.14.0",
-    "webpack": "^5.112.2"
-  },
-  "overrides": {
-    "fast-uri": "^3.1.8",
-    "webpack-dev-middleware": "^7.4.6",
-    "minimatch": "^11.0.1",
-    "glob": "^14.0.2"
+    "eslint-plugin-import-x": "^4.20.2",
+    "globals": "^17.15.0",
+    "webpack": "^5.113.0"
   }
 }
