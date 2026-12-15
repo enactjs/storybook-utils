@@ -198,7 +198,18 @@ export default function (config, mode, dirname) {
 	config.performance = false;
 
 	// Narrow rules into oneOf and add our custom rules first
-	config.module.rules = [{oneOf: config.module.rules}];
+	config.module.rules = [
+		{oneOf: config.module.rules},
+		// The node polyfills injected by NodePolyfillPlugin's ProvidePlugin (`console`, `process`, `Buffer`)
+		// are extensionless paths, which strict ESM modules (e.g. Storybook's own browser chunks) fail to
+		// resolve as fully specified requests.
+		{
+			test: /\.m?js$/,
+			resolve: {
+				fullySpecified: false
+			}
+		}
+	];
 	config.module.rules[0].oneOf.unshift(
 		{
 			test: /\.(js|mjs|jsx|ts|tsx)$/,
