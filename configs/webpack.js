@@ -196,6 +196,12 @@ export default function (config, mode, dirname) {
 	});
 	config.performance = false;
 
+	// Remove any existing DefinePlugin to avoid "Conflicting values for process.env.NODE_ENV" warning
+	// Storybook 11 already defines process.env.NODE_ENV via DefinePlugin
+	if (config.plugins) {
+		config.plugins = config.plugins.filter(plugin => plugin.constructor.name !== 'DefinePlugin');
+	}
+
 	// Narrow rules into oneOf and add our custom rules first
 	config.module.rules = [
 		{oneOf: config.module.rules},
