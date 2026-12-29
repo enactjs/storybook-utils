@@ -5,7 +5,6 @@ import path from 'path';
 import {createRequire} from 'module';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import NodePolyfillPlugin from 'node-polyfill-webpack-plugin';
-import webpack from 'webpack';
 import devUtils from '@enact/dev-utils';
 
 const {
@@ -283,10 +282,6 @@ export default function (config, mode, dirname) {
 	);
 
 	config.plugins.push(
-		new webpack.DefinePlugin({
-			'process.env.NODE_ENV': JSON.stringify(isProduction ? 'production' : 'development'),
-			'process.env.PUBLIC_URL': JSON.stringify('.')
-		}),
 		new NodePolyfillPlugin({
 			additionalAliases: ['console', 'domain', 'process', 'stream']
 		}),
