@@ -1,7 +1,9 @@
 ## unreleased
 
 * Added `getDefaultProps` and `getPropTypes` to read component metadata through `memo` and `forwardRef` wrappers.
+* Added `getGlobals` to `addons/controls` to build `globalTypes` and `initialGlobals` from `getBooleanType` and `getObjectType`, because Storybook 11 ignores `globalTypes[].defaultValue`.
 * Fixed `mergeComponentMetadata` and the controls addons to read default values of function components from `defaultPropValues`, since React 19 dropped `defaultProps` for function components.
+* Updated `storybook` version to `^11.x`.
 
 ## 8.1.0 (November 9, 2026)
 
