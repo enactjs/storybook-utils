@@ -1,4 +1,4 @@
-## unreleased
+## 9.0.0 (December 31, 2026)
 
 * Added `getDefaultProps` and `getPropTypes` to read component metadata through `memo` and `forwardRef` wrappers.
 * Added `getGlobals` to `addons/controls` to build `globalTypes` and `initialGlobals` from `getBooleanType` and `getObjectType`, because Storybook 11 ignores `globalTypes[].defaultValue`.
