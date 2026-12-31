@@ -1,3 +1,5 @@
+import {getDefaultProps} from '../../propTables';
+
 /*
  * `boolean` is used for `boolean` type control, but instead a `config` object is passed
  * in to determine the default value and possibly other future things!
@@ -29,11 +31,8 @@ const boolean = (name, storyObj, config, preferredValue) => {
 		storyObj.argTypes = {};
 	}
 
-	// If there is no `defaultProps` object on the config object
-	let defaultProps = config.defaultProps;
-	if (!defaultProps) {
-		defaultProps = {};
-	}
+	// Defaults come from `defaultProps` or `defaultPropValues`, looking through memo()/forwardRef()
+	const defaultProps = getDefaultProps(config);
 
 	// If there's no group ID but there is a display name, use that for the group ID
 	if (config.displayName && !config.groupId) {

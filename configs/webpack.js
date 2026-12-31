@@ -5,7 +5,6 @@ import path from 'path';
 import {createRequire} from 'module';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import NodePolyfillPlugin from 'node-polyfill-webpack-plugin';
-import webpack from 'webpack';
 import devUtils from '@enact/dev-utils';
 
 const {
@@ -197,8 +196,25 @@ export default function (config, mode, dirname) {
 	});
 	config.performance = false;
 
+	// Remove any existing DefinePlugin to avoid "Conflicting values for process.env.NODE_ENV" warning
+	// Storybook 11 already defines process.env.NODE_ENV via DefinePlugin
+	if (config.plugins) {
+		config.plugins = config.plugins.filter(plugin => plugin.constructor.name !== 'DefinePlugin');
+	}
+
 	// Narrow rules into oneOf and add our custom rules first
-	config.module.rules = [{oneOf: config.module.rules}];
+	config.module.rules = [
+		{oneOf: config.module.rules},
+		// The node polyfills injected by NodePolyfillPlugin's ProvidePlugin (`console`, `process`, `Buffer`)
+		// are extensionless paths, which strict ESM modules (e.g. Storybook's own browser chunks) fail to
+		// resolve as fully specified requests.
+		{
+			test: /\.m?js$/,
+			resolve: {
+				fullySpecified: false
+			}
+		}
+	];
 	config.module.rules[0].oneOf.unshift(
 		{
 			test: /\.(js|mjs|jsx|ts|tsx)$/,
@@ -272,10 +288,6 @@ export default function (config, mode, dirname) {
 	);
 
 	config.plugins.push(
-		new webpack.DefinePlugin({
-			'process.env.NODE_ENV': JSON.stringify(isProduction ? 'production' : 'development'),
-			'process.env.PUBLIC_URL': JSON.stringify('.')
-		}),
 		new NodePolyfillPlugin({
 			additionalAliases: ['console', 'domain', 'process', 'stream']
 		}),

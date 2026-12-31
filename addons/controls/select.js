@@ -1,4 +1,5 @@
 import nullify from '../../nullify';
+import {getDefaultProps} from '../../propTables';
 
 /*
  * `select` is used for `select` type control, but instead a `config` object is passed in to
@@ -40,11 +41,8 @@ const select = (name, storyObj, items, config, selectedValue) => {
 		config.groupId = config.displayName;
 	}
 
-	// If there is no `defaultProps` object on the config object
-	let defaultProps = config.defaultProps;
-	if (!defaultProps) {
-		defaultProps = {};
-	}
+	// Defaults come from `defaultProps` or `defaultPropValues`, looking through memo()/forwardRef()
+	const defaultProps = getDefaultProps(config);
 
 	const defaultAppender = (key, label = key) => {
 		return (key || '') + (defaultProps[name] === label && key ? defaultString : '');

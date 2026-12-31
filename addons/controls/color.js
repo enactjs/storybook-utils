@@ -1,3 +1,5 @@
+import {getDefaultProps} from '../../propTables';
+
 /*
  * `color` is used for `color` type control, but instead a `config` object is passed in to
  * determine the default value and possibly other future things!
@@ -33,11 +35,8 @@ const color = (name, storyObj, config, preferredValue) => {
 		config.groupId = config.displayName;
 	}
 
-	// If there is no `defaultProps` object on the config object
-	let defaultProps = config.defaultProps;
-	if (!defaultProps) {
-		defaultProps = {};
-	}
+	// Defaults come from `defaultProps` or `defaultPropValues`, looking through memo()/forwardRef()
+	const defaultProps = getDefaultProps(config);
 
 	storyObj.args[name] = preferredValue != null ? preferredValue : defaultProps[name];
 	storyObj.argTypes[name] = {
